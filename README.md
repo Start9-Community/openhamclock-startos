@@ -138,6 +138,7 @@ A restore brings back the password, station settings, account logins, synced das
 6. **`OPENWEATHER_API_KEY` is not offered.** In the prebuilt image the weather and cloud panels read the key from the browser, not the server: enter it in the dashboard's own settings. `WINLINK_API_KEY` is not offered either; upstream documents it for cloud deployments only.
 7. **The extra port in each UDP range does nothing.** StartOS requires ranges of at least two ports.
 8. **No HTTPS port.** Upstream's `HTTPS_PORT` self-signed LAN certificate is unused; StartOS provides TLS on its own addresses.
+9. **Badges from `/badges` do not show on other websites.** Upstream builds them as images to embed on a QRZ page or forum. Here they sit behind the password gate like the rest of the dashboard, so other people's browsers cannot load them.
 
 ---
 

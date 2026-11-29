@@ -1,4 +1,4 @@
-FROM ghcr.io/accius/openhamclock:26.11.0
+FROM ghcr.io/accius/openhamclock:26.11.2
 
 # OpenHamClock writes a few files next to its code in /app, which is not a
 # volume. Point them at the package volume (mounted at /data) so they survive
