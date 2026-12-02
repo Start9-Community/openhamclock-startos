@@ -11,16 +11,12 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
 
   const uiOrigin = await sdk.MultiHost.of(effects, 'ui').bindPort(uiPort, {
     protocol: 'http',
-    // Unset only until the critical set-password task is done, and the service
-    // cannot start before then.
     proxy: {
-      auth: password
-        ? {
-            type: 'basic',
-            credentials: [{ username: uiUsername, password }],
-            realm: 'OpenHamClock',
-          }
-        : null,
+      auth: {
+        type: 'basic',
+        credentials: password ? [{ username: uiUsername, password }] : [],
+        realm: 'OpenHamClock',
+      },
     },
   })
   const ui = sdk.createInterface(effects, {

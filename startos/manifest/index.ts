@@ -5,7 +5,7 @@ export const manifest = setupManifest({
   id: 'openhamclock',
   title: 'OpenHamClock',
   license: 'MIT',
-  packageRepo: 'https://github.com/The-Cryptosquid/openhamclock-startos',
+  packageRepo: 'https://github.com/Start9-Community/openhamclock-startos',
   upstreamRepo: 'https://github.com/accius/openhamclock',
   marketingUrl: 'https://openhamclock.com',
   donationUrl: null,

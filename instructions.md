@@ -29,7 +29,7 @@ Anyone who has the password can view the dashboard and change its settings. Shar
 
 - **Set Password** (or **Reset Password** once one exists): creates a new password for the dashboard. The old one stops working right away, so every screen asks again.
 - **Station Settings**: your callsign, grid square, units, clock and time zone. Your callsign is also used to log in to DX cluster servers. Saving restarts OpenHamClock.
-- **Online Accounts**: optional logins. QRZ.com or HamQTH give fuller callsign lookups. A Space-Track account adds a source of satellite orbit data. Leave both fields of an account empty to stop using it. Saving restarts OpenHamClock.
+- **Online Accounts**: optional logins. QRZ.com or HamQTH give fuller callsign lookups. A Space-Track account adds a source of satellite orbit data. Each account is **Disabled** until you switch it to **Enabled** and enter its username and password; switch it back to stop using it. Saving restarts OpenHamClock.
 
 ### Sending data from WSJT-X and N1MM
 

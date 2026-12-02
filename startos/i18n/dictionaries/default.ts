@@ -2,17 +2,17 @@ export const DEFAULT_LANG = 'en_US'
 
 const dict = {
   // actions/onlineAccounts.ts
-  'QRZ.com Username': 0,
-  'Callbook login for richer callsign lookups (name, location, more). Needs both username and password.': 1,
-  'QRZ.com Password': 2,
-  'HamQTH Username': 3,
-  'A free alternative callbook for callsign lookups. Needs both username and password.': 4,
-  'HamQTH Password': 5,
-  'Space-Track Username': 6,
-  'Optional account at space-track.org. When set, Space-Track becomes the main source of satellite orbit data.': 7,
-  'Space-Track Password': 8,
+  'QRZ.com': 0,
+  'Callbook login for richer callsign lookups (name, location and more).': 1,
+  Disabled: 2,
+  HamQTH: 3,
+  'A free alternative callbook for callsign lookups.': 4,
+  Enabled: 5,
+  'Space-Track': 6,
+  'An account at space-track.org. When enabled, Space-Track becomes the main source of satellite orbit data.': 7,
+  'Enabled accounts require a non-blank username and password.': 8,
   'Online Accounts': 9,
-  'Optional logins for callsign lookups (QRZ.com, HamQTH) and satellite data (Space-Track). Leave both fields of an account empty to stop using it. Saving restarts OpenHamClock if it is running.': 10,
+  'Optional logins for callsign lookups (QRZ.com, HamQTH) and satellite data (Space-Track). Saving restarts OpenHamClock if it is running.': 10,
   // actions/setPassword.ts
   'Reset Password': 11,
   'Set Password': 12,
