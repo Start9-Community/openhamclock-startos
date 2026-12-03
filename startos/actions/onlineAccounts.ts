@@ -1,52 +1,81 @@
-import { storeJson } from '../fileModels/store.json'
+import { Keys, storeJson } from '../fileModels/store.json'
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
 
-const { InputSpec, Value } = sdk
+const { InputSpec, Value, Variants } = sdk
 
-const text = (name: string, description: string | null, masked: boolean) =>
-  Value.text({
+const account = (name: string, description: string) =>
+  Value.union({
     name,
     description,
-    required: false,
-    default: null,
-    masked,
-    maxLength: 256,
+    default: 'disabled',
+    variants: Variants.of({
+      disabled: { name: i18n('Disabled'), spec: InputSpec.of({}) },
+      enabled: {
+        name: i18n('Enabled'),
+        spec: InputSpec.of({
+          username: Value.text({
+            name: i18n('Username'),
+            required: true,
+            default: null,
+            maxLength: 256,
+          }),
+          password: Value.text({
+            name: i18n('Password'),
+            required: true,
+            default: null,
+            masked: true,
+            maxLength: 256,
+          }),
+        }),
+      },
+    }),
   })
 
 const inputSpec = InputSpec.of({
-  qrzUsername: text(
-    i18n('QRZ.com Username'),
+  qrz: account(
+    i18n('QRZ.com'),
     i18n(
-      'Callbook login for richer callsign lookups (name, location, more). Needs both username and password.',
+      'Callbook login for richer callsign lookups (name, location and more).',
     ),
-    false,
   ),
-  qrzPassword: text(i18n('QRZ.com Password'), null, true),
-  hamqthUsername: text(
-    i18n('HamQTH Username'),
+  hamqth: account(
+    i18n('HamQTH'),
+    i18n('A free alternative callbook for callsign lookups.'),
+  ),
+  spaceTrack: account(
+    i18n('Space-Track'),
     i18n(
-      'A free alternative callbook for callsign lookups. Needs both username and password.',
+      'An account at space-track.org. When enabled, Space-Track becomes the main source of satellite orbit data.',
     ),
-    false,
   ),
-  hamqthPassword: text(i18n('HamQTH Password'), null, true),
-  spaceTrackUsername: text(
-    i18n('Space-Track Username'),
-    i18n(
-      'Optional account at space-track.org. When set, Space-Track becomes the main source of satellite orbit data.',
-    ),
-    false,
-  ),
-  spaceTrackPassword: text(i18n('Space-Track Password'), null, true),
 })
+
+const toUnion = (username: string | null, password: string | null) =>
+  username && password
+    ? { selection: 'enabled' as const, value: { username, password } }
+    : { selection: 'disabled' as const, value: {} }
+
+type AccountInput = typeof inputSpec._TYPE.qrz
+
+const fromUnion = (a: AccountInput) => {
+  if (a.selection === 'disabled') return [null, null]
+  const username = a.value.username.trim()
+  const password = a.value.password.trim()
+  if (!username || !password) {
+    throw new Error(
+      i18n('Enabled accounts require a non-blank username and password.'),
+    )
+  }
+  return [username, password]
+}
 
 export const onlineAccounts = sdk.Action.withInput(
   'online-accounts',
   {
     name: i18n('Online Accounts'),
     description: i18n(
-      'Optional logins for callsign lookups (QRZ.com, HamQTH) and satellite data (Space-Track). Leave both fields of an account empty to stop using it. Saving restarts OpenHamClock if it is running.',
+      'Optional logins for callsign lookups (QRZ.com, HamQTH) and satellite data (Space-Track). Saving restarts OpenHamClock if it is running.',
     ),
     warning: null,
     allowedStatuses: 'any',
@@ -55,19 +84,29 @@ export const onlineAccounts = sdk.Action.withInput(
   },
   inputSpec,
 
-  async ({ effects }) => (await storeJson.read((s) => s.keys).once()) ?? null,
+  async ({ effects }) => {
+    const keys = await storeJson.read((s) => s.keys).once()
+    if (!keys) return null
+    return {
+      qrz: toUnion(keys.qrzUsername, keys.qrzPassword),
+      hamqth: toUnion(keys.hamqthUsername, keys.hamqthPassword),
+      spaceTrack: toUnion(keys.spaceTrackUsername, keys.spaceTrackPassword),
+    }
+  },
 
   async ({ effects, input }) => {
-    const clean = (v: string | null | undefined) => v?.trim() || null
+    const [qrzUsername, qrzPassword] = fromUnion(input.qrz)
+    const [hamqthUsername, hamqthPassword] = fromUnion(input.hamqth)
+    const [spaceTrackUsername, spaceTrackPassword] = fromUnion(input.spaceTrack)
     await storeJson.merge(effects, {
       keys: {
-        qrzUsername: clean(input.qrzUsername),
-        qrzPassword: clean(input.qrzPassword),
-        hamqthUsername: clean(input.hamqthUsername),
-        hamqthPassword: clean(input.hamqthPassword),
-        spaceTrackUsername: clean(input.spaceTrackUsername),
-        spaceTrackPassword: clean(input.spaceTrackPassword),
-      },
+        qrzUsername,
+        qrzPassword,
+        hamqthUsername,
+        hamqthPassword,
+        spaceTrackUsername,
+        spaceTrackPassword,
+      } satisfies Keys,
     })
     return null
   },

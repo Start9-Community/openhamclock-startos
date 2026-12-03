@@ -24,9 +24,11 @@ docker buildx imagetools inspect ghcr.io/accius/openhamclock:<version> | grep Pl
 1. Set the `FROM` tag in `Dockerfile`.
 2. Set the version in `startos/versions/current.ts` to the same upstream version (e.g.
    `26.12.0:0`).
-3. Check that upstream still writes the files the `Dockerfile` symlinks
-   (`/app/config.json`, `/app/.qrz-credentials`, `/app/.hamqth-credentials`) and still
-   writes everything else under `/data` or `/app/data`:
+3. Check that upstream still writes `/app/config.json` in place (the `Dockerfile` symlinks
+   it), still builds the QRZ/HamQTH credential paths as
+   `path.join(ROOT_DIR, '.qrz-credentials')` / `'.hamqth-credentials'` in
+   `server/routes/callsign.js` (the `Dockerfile` rewrites them; the build fails if they
+   moved), and still writes everything else under `/data` or `/app/data`:
    `grep -rnE "ROOT_DIR|'/data" server/` in the upstream checkout.
 4. Check that the environment variables `startos/utils.ts` sets still exist with the same
    meaning in upstream's `server/config.js` and `.env.example`.
