@@ -34,6 +34,7 @@ Upstream also runs a public instance at openhamclock.com, with the same panels a
 - [Health Checks](#health-checks)
 - [Backups and Restore](#backups-and-restore)
 - [Limitations and Differences](#limitations-and-differences)
+- [Package Signing](#package-signing)
 - [Quick Reference for AI Consumers](#quick-reference-for-ai-consumers)
 
 ---
@@ -139,6 +140,10 @@ A restore brings back the password, station settings, account logins, synced das
 7. **The extra port in each UDP range does nothing.** StartOS requires ranges of at least two ports.
 8. **No HTTPS port.** Upstream's `HTTPS_PORT` self-signed LAN certificate is unused; StartOS provides TLS on its own addresses.
 9. **Badges from `/badges` do not show on other websites.** Upstream builds them as images to embed on a QRZ page or forum. Here they sit behind the password gate like the rest of the dashboard, so other people's browsers cannot load them.
+
+## Package Signing
+
+Builds of this package that I publish on the Cryptosquid Registry are signed with my StartOS package signing key (Ed25519). The key, with a signature of it by my Cryptosquid GPG key and instructions to verify it, is at [The-Cryptosquid/The-Cryptosquid](https://github.com/The-Cryptosquid/The-Cryptosquid#startos-package-signing-key). Builds from Start9's Community registries are signed by Start9, not by this key.
 
 ---
 
