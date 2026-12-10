@@ -84,17 +84,17 @@ None. OpenHamClock needs no other StartOS service. It fetches its data directly 
 
 ## Network Access and Interfaces
 
-The package exports one web interface and two UDP/TCP port ranges for logging software.
+The package exports one web interface and two UDP port ranges for logging software.
 
 | Interface id | Name             | Type  | Port(s)     | Protocol                        | Purpose                                                     |
 | ------------ | ---------------- | ----- | ----------- | ------------------------------- | ----------------------------------------------------------- |
 | `ui`         | Web Interface    | `ui`  | 3000        | HTTP, behind StartOS basic auth | The dashboard and its API                                   |
-| `wsjtx`      | WSJT-X UDP       | `api` | 2237–2238   | UDP (+TCP), range               | WSJT-X / JTDX UDP reporting. Only 2237 is used              |
-| `n1mm`       | N1MM / DXLog UDP | `api` | 12060–12061 | UDP (+TCP), range               | N1MM Logger+ / DXLog contact broadcasts. Only 12060 is used |
+| `wsjtx`      | WSJT-X UDP       | `api` | 2237–2238   | UDP, range                      | WSJT-X / JTDX UDP reporting. Only 2237 is used              |
+| `n1mm`       | N1MM / DXLog UDP | `api` | 12060–12061 | UDP, range                      | N1MM Logger+ / DXLog contact broadcasts. Only 12060 is used |
 
 The basic-auth gate covers every address of the `ui` binding, including LAN addresses. The username is always `admin`. The password comes from **Set Password**. Until one exists, the gate admits nobody, and the critical task keeps the service from starting.
 
-StartOS binds UDP only as port ranges of two or more ports, which is why each logging interface spans two ports. The second port of each range has no listener. The UDP ports are not behind the password gate: anyone who can reach them can inject decodes or contacts into the dashboard. Upstream listens on them with `udp4` on `0.0.0.0`, so senders must use IPv4.
+Each logging interface is bound as a two-port range, the smallest StartOS accepts, and forwards UDP only. The second port of each range has no listener. The UDP ports are not behind the password gate: anyone who can reach them can inject decodes or contacts into the dashboard. Upstream listens on them with `udp4` on `0.0.0.0`, so senders must use IPv4.
 
 ## Installation and First-Run Flow
 
@@ -137,7 +137,7 @@ A restore brings back the password, station settings, account logins, synced das
 4. **Upstream's downloadable WSJT-X relay and Rig Listener agents are untested behind the password gate.** They post to the server over HTTP and would need to pass basic auth. The WSJT-X UDP interface is the supported way to feed WSJT-X data.
 5. **Rig Bridge (rig control, rotators, TNCs) is not included.** It runs on the computer attached to the radio, not on the server.
 6. **`OPENWEATHER_API_KEY` is not offered.** In the prebuilt image the weather and cloud panels read the key from the browser, not the server: enter it in the dashboard's own settings. `WINLINK_API_KEY` is not offered either; upstream documents it for cloud deployments only.
-7. **The extra port in each UDP range does nothing.** StartOS requires ranges of at least two ports.
+7. **The extra port in each UDP range does nothing.** A StartOS port range has at least two ports.
 8. **No HTTPS port.** Upstream's `HTTPS_PORT` self-signed LAN certificate is unused; StartOS provides TLS on its own addresses.
 9. **Badges from `/badges` do not show on other websites.** Upstream builds them as images to embed on a QRZ page or forum. Here they sit behind the password gate like the rest of the dashboard, so other people's browsers cannot load them.
 
