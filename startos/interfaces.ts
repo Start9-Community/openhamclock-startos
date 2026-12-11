@@ -37,13 +37,14 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   })
   const uiReceipt = await uiOrigin.export([ui])
 
-  // StartOS binds UDP only as a range of two or more ports (TCP and UDP
-  // together), so each listener gets a two-port range; only the first port is
-  // used.
+  // Each listener is bound as a UDP-only range of two ports, the smallest range
+  // StartOS accepts; only the first port is used. Changing a range to a single
+  // port would replace the binding existing installs already have.
   const wsjtxRange = await sdk.MultiHost.of(effects, 'wsjtx').bindPortRange({
     internalStartPort: wsjtxPort,
     externalStartPort: wsjtxPort,
     numberOfPorts: 2,
+    transport: ['udp'],
   })
   await wsjtxRange.export(
     sdk.createRangeInterface(effects, {
@@ -59,6 +60,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
     internalStartPort: n1mmPort,
     externalStartPort: n1mmPort,
     numberOfPorts: 2,
+    transport: ['udp'],
   })
   await n1mmRange.export(
     sdk.createRangeInterface(effects, {

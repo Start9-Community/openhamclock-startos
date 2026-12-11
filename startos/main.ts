@@ -19,13 +19,13 @@ export const main = sdk.setupMain(async ({ effects }) => {
     { imageId: 'openhamclock' },
     sdk.Mounts.of()
       .mountVolume({
-        volumeId: 'main',
+        volume: sdk.volumes.main,
         subpath: null,
         mountpoint: dataMountpoint,
         readonly: false,
       })
       .mountVolume({
-        volumeId: 'main',
+        volume: sdk.volumes.main,
         subpath: appDataSubpath,
         mountpoint: '/app/data',
         readonly: false,

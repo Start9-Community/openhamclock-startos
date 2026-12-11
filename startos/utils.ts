@@ -3,8 +3,8 @@ import type { Keys, Station } from './fileModels/store.json'
 // OpenHamClock's web server.
 export const uiPort = 3000
 
-// UDP listeners for logging software on the LAN. StartOS exposes UDP only as
-// port ranges of two or more, so each is bound as a two-port range starting here.
+// UDP listeners for logging software on the LAN. Each is bound as a two-port
+// range starting here (see interfaces.ts).
 export const wsjtxPort = 2237
 export const n1mmPort = 12060
 
